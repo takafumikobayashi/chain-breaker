@@ -14,7 +14,7 @@ Open the local address printed by Vite. To create a production build:
 
 ### Deploy
 
-Published at https://chain-breaker.tariki-code.tokyo/ on Cloudflare Pages (build command `npm run build`, output `dist`). See [docs/deploy.md](docs/deploy.md) for the full steps, including the custom domain (DNS is on Netlify). `npm run build` also checks that the Open Graph / Twitter card URLs in `index.html` are absolute.
+Published at https://chain-breaker.tariki-code.tokyo/ on Cloudflare Pages (build command `npm run build`, output `dist`). See [docs/deploy.md](docs/deploy.md) for the full steps, including the custom domain (DNS is on Cloudflare). `npm run build` also checks that the Open Graph / Twitter card URLs in `index.html` are absolute.
 
 Google Analytics 4 is set in `src/analytics.ts` (`GA_MEASUREMENT_ID`; empty disables it). It loads only on `chain-breaker.tariki-code.tokyo` (not on localhost or Cloudflare preview URLs) and never in owner mode. Besides page views it sends `run_start`, `run_clear`, `video_download`, `follow_click` and `new_pattern` events (with `pattern_id`). The CSP in `public/_headers` allows only the Google endpoints GA4 needs.
 
@@ -85,7 +85,7 @@ TypeScript、Vite、Canvas 2Dで作った自動進行型のブロック破壊シ
 
 フィールドはコンクリートの外壁で囲まれ、入口は下から奥へ伸びる通路だけです。自動生成のパターンでは、通路の形が6種類から選ばれます（Zigzag：ジグザグ、Branch：H字などの枝分かれ、Loop：外周を回る通路と階段状の横道、Nest：入れ子の四角い通路、Rooms：出入口のあるコンクリートの部屋、Comb：くし形）。#0001〜#9999 は以前のジグザグだけの配置で、共有リンクからは今も同じ配置で開けます。金色のカプセルブロックを壊すとアイテムが落ち、パドルで取ると発動します（+3：ボール3個追加、×3：全ボールが3倍、BOMB：残りが最も密集した場所を広範囲に爆破）。オレンジの爆弾ブロックは壊すと爆発し、周りの爆弾ブロックに誘爆します。ボールが増えるのはアイテムを取ったときだけです（ボールが少ない間は上から+3の補給カプセルが降ってきます）。ボールは最大600個まで増え、数が多いほど速くなります（最大で約2.4倍）。
 
-パドルは落下位置を予測して自動で追従します。ブロックの実際の破壊数に応じてボールが分裂し、4段階で破壊が加速します。
+パドルはボールの落下位置を予測して自動で動き、通路の入口へ打ち返します。カプセルが先に届くときは、そちらを取りに行きます。ボールの速さは、ボールの数に加えて、経過時間と破壊数に応じても少しずつ上がります。
 
 ## ライセンス
 

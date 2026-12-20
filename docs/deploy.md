@@ -45,20 +45,20 @@ npx wrangler pages deploy dist --project-name chain-breaker   # 初回はプロ�
 
 ## 独自ドメインの設定
 
-`tariki-code.tokyo` の DNS は **Netlify** で管理しているため、Netlify に CNAME レコードを追加する。CNAME の向け先は Cloudflare 側でプロジェクトを作ると決まるので、次の順で進める。
+`tariki-code.tokyo` の DNS は、Pages と同じ **Cloudflare** で管理している（2026年11月に Netlify から移行）。次の順で進める。
 
 1. Cloudflare Pages でプロジェクトを作って一度公開し、`chain-breaker.pages.dev` で表示を確認する。
-2. Pages のプロジェクトの「カスタムドメイン」で `chain-breaker.tariki-code.tokyo` を追加する。CNAME の向け先が表示される。
-3. Netlify の「Domains」→ `tariki-code.tokyo` → DNS の設定 →「Add new record」で、次のレコードを追加する。
+2. Pages のプロジェクトの「カスタムドメイン」で `chain-breaker.tariki-code.tokyo` を追加する。DNS が同じ Cloudflare アカウントにあれば、画面の案内に沿って進めると CNAME レコードも追加される。
+3. Cloudflare の `tariki-code.tokyo` の DNS 設定で、次のレコードがあることを確認する。なければ手動で追加する。
 
    | 項目 | 値 |
    |---|---|
-   | Record type | `CNAME` |
-   | Name | `chain-breaker` |
-   | Value | `chain-breaker.pages.dev`（手順2で表示された値） |
-   | TTL | 既定のまま |
+   | タイプ | `CNAME` |
+   | 名前 | `chain-breaker` |
+   | ターゲット | `chain-breaker.pages.dev` |
+   | プロキシ | 有効（プロキシ済み） |
+   | TTL | 自動 |
 
-   追加する前に、`chain-breaker` という名前の既存レコードがないこと、Netlify のサイトのドメイン設定（Domain aliases など）に `chain-breaker.tariki-code.tokyo` が登録されていないことを確認する。登録されていると Netlify 側が応答してしまう。
 4. Cloudflare 側でドメインの確認と証明書の発行が終わるのを待ち（通常は数分〜1時間程度）、`https://chain-breaker.tariki-code.tokyo/` で表示を確認する。
 
 ## 公開後の確認
